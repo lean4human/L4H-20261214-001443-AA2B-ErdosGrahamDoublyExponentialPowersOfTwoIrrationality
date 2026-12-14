@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-001443-AA2B-ErdosGrahamDoublyExponentialPowersOfTwoIrrationality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7d07eee5657bc6dd1513f71cf2cd6fb934f522e33126399550d33e68750cc30e",
+      "source": {
+        "revision": "47d50121e68f76ebc292ade6fc413bc2af62c3e0",
+        "path": "README.md",
+        "sha256": "ce9d7037bc6de863a58f369665e87d49ef1e25f9f69b841de93419d3756f28a8",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, page 63. The question about the doubly exponential powers of two in the paragraph beginning “We might call”.",
+        "prior_credit": "Erdős restated the question in 1988. Kovač and Tao proved a result below the quadratic growth threshold. Koizumi established irrationality for all but countably many bases and gave a conditional implication for base two."
+      },
+      "reading": {
+        "en": {
+          "statement": "Is the sequence $a_n=2^{2^n}$ for $n\\ge 1$ a Type 2 irrationality sequence?",
+          "title": "Erdős and Graham’s Type 2 irrationality question for doubly exponential powers of two",
+          "value": "The question asks whether reciprocal-sum irrationality survives every asymptotically equivalent replacement of the doubly exponential denominators."
+        },
+        "zh": {
+          "statement": "当 $n\\ge 1$ 时，$a_n=2^{2^n}$ 给出的序列是第二类无理序列吗？",
+          "title": "埃尔德什与格雷厄姆的二的双指数序列无理性问题",
+          "value": "这一问要求判定二的双指数分母经任意渐近等价替换后，倒数级数是否仍收敛到无理数。"
+        }
+      }
+    }
+  }
 }
