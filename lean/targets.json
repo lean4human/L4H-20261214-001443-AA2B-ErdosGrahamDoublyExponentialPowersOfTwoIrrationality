@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7d07eee5657bc6dd1513f71cf2cd6fb934f522e33126399550d33e68750cc30e",
-      "source": {
-        "revision": "301b7b2b937f553edb9ce0cbdd30b4efe11ec96b",
-        "path": "README.md",
-        "sha256": "90fcf9cdcba286dcc0b1be20cb2c5954213a11f36b5334a12acf6e5feaaa361c",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "1980 monograph, page 63. The question about the doubly exponential powers of two in the paragraph beginning “We might call”.",
-        "prior_credit": "Erdős restated the question in 1988. Kovač and Tao proved a result below the quadratic growth threshold. Koizumi established irrationality for all but countably many bases and gave a conditional implication for base two."
-      },
       "reading": {
         "en": {
           "statement": "Is the sequence $a_n=2^{2^n}$ for $n\\ge 1$ a Type 2 irrationality sequence?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆的二的双指数序列无理性问题",
           "value": "这一问要求判定二的双指数分母经任意渐近等价替换后，倒数级数是否仍收敛到无理数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "纸面起于下标一，Lean 起于零。合格替换排除零分母，有限个正分母变化使和相差一个有理数，故保留收敛及有理性类别。",
+        "correspondence": {
+          "conclusion": "每个合格替换的实数倒数级数收敛且其和无理。尾部几何级数界保证所有合格替换均收敛，否证因此给出一个合格替换的有理和。",
+          "correspondence": "冻结目标的分子、分母和求和项对应双语稿。固定上游将比值倒写并加入首项二，倒数连续性与有限有理前缀分别给出等价换算。",
+          "definitions": "参考列的首项是四，相邻后项是前项平方，故它是严格递增的正整数列。Lean 的 n 加一把自然数下标零映到纸面下标一。",
+          "hypotheses": "全称遍历正整数替换列，条件是逐项的实数比值 b 除以 a 趋于一。用一个有限前缀含重复项的替换检验量词边界，说明替换列允许非单调。",
+          "reviewer": "site-review-R5sQ4tWX5LnLuwhn7k9LA3VOZouf9uRsLxdh_4F1OeI",
+          "scope": "题目只判定 E263 第一问的底数二情形。整倍数、有界加法的扰动、第二问的根增长必要性和专著下一页的最终递推问题各有独立范围。",
+          "source_statement": "1980 年专著印刷第 63 页在 We might call 起首段引入相对扰动并询问固定底数二。1988 年重述的印刷第 105 页明确参考列严格递增。2026 年 4 月 2 日修订的 E263 目录明确了正整数替换，并列出独立的第二问。"
+        },
+        "dependencies": "冻结文件仅导入 Mathlib，目标使用自然数幂、实数商、滤子极限、Summable、tsum 和 Irrational。文本对应及收敛性的数学推导与正式题仓验证各有其验收作用。",
+        "domains": "a 和 b 的值是正整数，Lean 以自然数函数及逐项正性表示。逐项的商、极限、无穷和及无理性在实数中解释。",
+        "evidence": {
+          "audit_sha256": "db80b1cd716cdd179b88e637bdd1f57faf13a40ddcce1f7a531286fd3cf60c74",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8dbfbcebb6b8b972411437ac7bdee28a6a26e3c32d844296c7f19772c1f5688e"
+        },
+        "nonvacuity": "取 b=a 可得到比值恒一。取 b=a+1 得到持续扰动且相对误差趋零的另一个实例。",
+        "preparer": "site-publication-301b7b2b937f553edb9ce0cbdd30b4efe11ec96b",
+        "reviewer": "site-review-R5sQ4tWX5LnLuwhn7k9LA3VOZouf9uRsLxdh_4F1OeI",
+        "source_sha256": "90fcf9cdcba286dcc0b1be20cb2c5954213a11f36b5334a12acf6e5feaaa361c",
+        "target_digest": "7d07eee5657bc6dd1513f71cf2cd6fb934f522e33126399550d33e68750cc30e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "1980 monograph, page 63. The question about the doubly exponential powers of two in the paragraph beginning “We might call”.",
+        "path": "README.md",
+        "prior_credit": "Erdős restated the question in 1988. Kovač and Tao proved a result below the quadratic growth threshold. Koizumi established irrationality for all but countably many bases and gave a conditional implication for base two.",
+        "revision": "301b7b2b937f553edb9ce0cbdd30b4efe11ec96b",
+        "sha256": "90fcf9cdcba286dcc0b1be20cb2c5954213a11f36b5334a12acf6e5feaaa361c"
+      },
+      "state": "ready",
+      "target_digest": "7d07eee5657bc6dd1513f71cf2cd6fb934f522e33126399550d33e68750cc30e"
     }
   }
 }
