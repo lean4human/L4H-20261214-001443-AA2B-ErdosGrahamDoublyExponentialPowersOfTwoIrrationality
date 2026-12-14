@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Lean 的下标零恰好对应书中的第一项四。固定上游另列指数下标零作为首项二，因此需要做单项前缀换算。",
+      "clause": "specified-sequence",
+      "conclusion": "令书中下标 k 等于 Lean 下标 n 加一，两边逐项得到相同的分母，保留了比较极限和倒数和的起点。",
+      "definitions": "内层自然数幂的指数是 n 加一，外层又以二为底。输入零得到四，输入一得到十六。",
+      "dependencies": "两层幂及下标加法都在自然数中进行。在实数除法处才逐项将自然数转换为实数。",
+      "hypotheses": "自然数二的幂始终大于零。参考列是原问指定的输入，局部定义自动提供正整数分母。",
+      "nonvacuity": "显示的幂式对每个自然数都有值，选择替换列等于这个函数即可取得前提成立的实例。",
+      "quantifiers": "Lean 先由局部定义固定唯一的参考函数。指数公式适用于所有自然数下标，后面的全称量词量化替换函数。",
+      "scope_and_credit": "Erdős 与 Graham 1980 年专著印刷第 63 页指定底数二。Erdős 1988 年第 105 页重述同一序列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相邻项四和十六体现首个严格不等式。每对相邻项都适用同一平方恒等式，传递性给出任意先后两项的严格比较。",
+      "clause": "reference-domain",
+      "conclusion": "固定参考列满足第二类定义的适用条件，因此验收该定义在这一个参考列上的真假即可回答原问。",
+      "definitions": "固定参考列首项为四，相邻后项是当前项的平方。每项大于一，所以后项总严格大于当前项。",
+      "dependencies": "由自然数指数恒等式得到相邻平方关系，再用大于一的正数严格小于自身平方，推出严格递增。",
+      "hypotheses": "中英定义都要求参考列为严格递增的正整数列。显式公式满足正性和严格递增性，故局部定义可以直接实例化。",
+      "nonvacuity": "固定列自身既满足参考列的严格递增也满足作为替换列时逐项正且比值恒一。",
+      "quantifiers": "严格递增要求固定参考列的任意两个按先后排序的项依次严格增大。替换列的全称量词另有自己的前提。",
+      "scope_and_credit": "1988 年第 105 页写出 a₁ < a₂ < …。目录 2026 年 4 月 2 日修订明确要求参考列递增。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任一下标为零都会违反前提。把 b 的首项改为十六、第二项保留十六，是允许的正整数替换。",
+      "clause": "replacement-domain",
+      "conclusion": "对进入前提的每个 b，后续的实数可和性和无理性都应用于该 b 的倒数项。",
+      "definitions": "自然数值域和逐项正性共同给出正整数列。用同一换算把印刷稿从一下标开始的替换列对应到 Lean。",
+      "dependencies": "自然数严格正性排除零。转为实数后正性仍成立，所以各处的实际倒数分母都非零。",
+      "hypotheses": "正性从首项起生效。量词允许有限差异和重复项，只要每一项为正且尾部符合渐近比值。",
+      "nonvacuity": "选择 b=a 给出一例。将 b 的首项改为十六并保留其余项，给出另一例且展示 b 可有重复项。",
+      "quantifiers": "外层遍历每个自然数到自然数的函数 b，内层对每个下标检查 b 的值大于零，随后在同一 b 上施加极限。",
+      "scope_and_credit": "1980 年用 for every sequence 量化替换列。冻结目录完整写出替换列为正整数，递增要求修饰参考列。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "令 b 等于 a 加一时比值为一加上 a 的倒数，真正有无限多项改变且比值仍趋于一。",
+      "clause": "asymptotic-ratio",
+      "conclusion": "冻结式采用 b 除以 a 的方向，与原书一致。固定上游使用相反比值，两者由倒数在一处连续而等价。",
+      "definitions": "将 b 的每项和 a 的同下标项都转换为实数，在实数中先除后取极限。nhds 表示实数一的邻域。",
+      "dependencies": "Lean 用实数除法、Filter.Tendsto、Filter.atTop 和 nhds。重新编号只移动有限个下标，不改变这一序列极限。",
+      "hypotheses": "a 的正性保证所写比值，b 的正性保证倒数比。比值趋一容许有限多项偏离一，也容许相对误差趋零的无限扰动。",
+      "nonvacuity": "常值比一由 b=a 实现。由于固定 a 趋于无穷，逐项令 b=a+1 也能满足该极限。",
+      "quantifiers": "每个候选 b 各有一个在自然数 atTop 上的极限判断。结论只要求比值序列整体趋一。",
+      "scope_and_credit": "1980 年印刷第 63 页与 1988 年印刷第 105 页均使用 bₙ/aₙ 趋一，目录修订沿用这一比值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "前几项不必满足尾部比较界。它们数量有限且分母为正，补回这些项仍得到收敛级数。",
+      "clause": "series-convergence",
+      "conclusion": "几何级数比较给出每个合格 b 的收敛性，显式 Summable 精确落实原文所称倒数和为实数的要求。",
+      "definitions": "Summable 的对象是正实数项组成的倒数序列。对这些项，可和性等价于自然数顺序的部分和收敛。",
+      "dependencies": "使用实数正项级数的比较、比值极限和收敛几何级数。目标对 Summable 与 tsum 传入逐字相同的函数。",
+      "hypotheses": "最终 b 大于 a 的一半，从而 1/b ≤ 2/a。Lean 下标 n 上有 a ≥ 2^(n+1)，所以 2/a ≤ 2⁻ⁿ。",
+      "nonvacuity": "b=a 和 b=a+1 各自可用同一比较法。该法适用于每个合格替换，故不会把发散伪装为否证。",
+      "quantifiers": "可和性应用于通过正性与比值两项前提的每个 b。求和遍及同一个 b 的全部自然数下标。",
+      "scope_and_credit": "1980 年第 63 页直接称倒数和为无理数。收敛性可由本站固定参考列的增长率独立推出。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "改动任意有限个正整数分母会把和改变一个有理数，因而保留和的有理或无理类别。",
+      "clause": "irrational-value",
+      "conclusion": "每个合格 b 的无限倒数和都必须无理。给出一个和为有理数的合格 b 即可否证全称结论。",
+      "definitions": "Irrational 表示实数不在有理数嵌入实数后的像中。Summable 保证这里的 tsum 是收敛级数的值。",
+      "dependencies": "使用 Mathlib 的实数嵌入、有理性谓词及无限和。在相同的倒数序列上引用已经给出的可和性。",
+      "hypotheses": "前件要求 b 的每一项为正且比值趋一。无理性与可和性处在同一合取，共享这组 b 项。",
+      "nonvacuity": "几何级数比较给出每个合格 b 的实际实数和。固定 b=a 的无理性只能检验该列一个实例。",
+      "quantifiers": "对每个合格 b 计算一个无限和。Irrational 检查该 b 的和，覆盖前提所容许的全部替换。",
+      "scope_and_credit": "Koizumi 定理 4 所允许的可数例外可能包含底数二。原书中的有界加法扰动只覆盖相对扰动中的一部分。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "合格反例的有限前缀可以任意换成正整数，保持倒数和有理。零分母或相对比值不趋一的序列无法作为见证。",
+      "clause": "answer-direction",
+      "conclusion": "P 的证明肯定原问。经典逻辑下，¬P 等价于存在一个合格 b 使其和有理，因为所有合格 b 的可和性已由比较法推出。",
+      "definitions": "wishpool_target_prop 是闭合 Prop。展开局部定义后，命题表达固定参考列满足第二类无理性。",
+      "dependencies": "冻结 Lean 文本给出 P 的定义。本站须以同一冻结目标的题仓正式 CI 与证明回执确认实际提交的 P 或 ¬P。",
+      "hypotheses": "底数取二，参考列条件由显示公式保证。每个 b 只须逐项为正并满足所给实数比值极限。",
+      "nonvacuity": "b=a 是满足条件的明确实例。证明一个具体替换的倒数和无理，尚需处理量词中的其余替换才能肯定 P。",
+      "quantifiers": "一个固定参考列下，全称量化所有 b，并将逐项正性和实数极限依次放在同一个蕴含式的前件中。",
+      "scope_and_credit": "E263 第一问固定底数二。第二问遍历参考列并询问根增长条件，Price 的严格递增构造回答第二问。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8dbfbcebb6b8b972411437ac7bdee28a6a26e3c32d844296c7f19772c1f5688e",
+  "repository": "lean4human/L4H-20261214-001443-AA2B-ErdosGrahamDoublyExponentialPowersOfTwoIrrationality",
+  "reviewer_operation": "site-review-R5sQ4tWX5LnLuwhn7k9LA3VOZouf9uRsLxdh_4F1OeI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Erdős 与 Graham 1980 年专著印刷第 63 页在相对扰动定义后询问二的双指数列。Erdős 1988 年第 105 页再次写出该参考列，给出 a₁ < a₂ < … 并采用 bₙ/aₙ 趋一。E263 目录 2026 年 4 月 2 日修订补明参考列递增。Lean 用下标 n 加一逐项复用原序列。它对每个正整数替换，在 b/a 趋一的条件下要求实数倒数级数可和且和无理。尾部有 b≥a/2，且 Lean 下标 n 上有 a≥2^(n+1)，所以尾部的 1/b 由 2⁻ⁿ 控制。由此 P 的证明回答是，经典否证给出一个合格替换，其收敛倒数和为有理数，回答否。1980 年原书的相邻段落另有整数倍和有界加法两种定义。所核固定外部成果中，低于平方增长、超平方增长、无扰动特例、针对可数例外的结论、条件性推论和第二问反例各有各自的适用范围。本问当前引文角色与这些结果的范围相符。",
+  "source_digest": "90fcf9cdcba286dcc0b1be20cb2c5954213a11f36b5334a12acf6e5feaaa361c",
+  "target_id": "proposition"
+}
